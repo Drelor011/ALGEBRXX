@@ -1,0 +1,11 @@
+{
+  "appId": "app.algebrxx",
+  "appName": "ALGEBRXX",
+  "webDir": "dist",
+  "backgroundColor": "#111510",
+  "androidScheme": "https",
+  "android": {
+    "allowMixedContent": false,
+    "webContentsDebuggingEnabled": false
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "name": "algebrxx",
+  "version": "1.0.0",
+  "description": "ALGEBRXX — независимый мессенджер с эстетикой Grove Street",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build && node tools/bundle-single-file.mjs",
+    "preview": "vite preview",
+    "check": "node tools/check-output.mjs"
+  },
+  "keywords": [
+    "messenger",
+    "react",
+    "supabase",
+    "capacitor"
+  ],
+  "author": "ALGEBRXX",
+  "license": "UNLICENSED",
+  "type": "module",
+  "private": true,
+  "dependencies": {
+    "@capacitor/app": "^6.0.3",
+    "@capacitor/core": "^6.2.4",
+    "@supabase/supabase-js": "^2.120.0",
+    "lucide-react": "^1.87.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^6.3.1",
+    "vite": "^8.4.1"
+  }
+}
