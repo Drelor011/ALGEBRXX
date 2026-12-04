@@ -1,0 +1,739 @@
+/* Экраны: каркас, вход, список чатов, профиль, настройки, сведения о чате. */
+
+.app {
+  position: relative;
+  height: 100%;
+  isolation: isolate;
+  background: var(--bg);
+}
+
+.app::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-image: var(--concrete);
+  pointer-events: none;
+}
+
+.shell {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  height: 100%;
+  min-height: 0;
+}
+
+.panel {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  min-width: 0;
+  background: var(--bg);
+}
+
+/* Обёртка экранов без собеседников (вход, настройки) занимает всю высоту
+   приложения: иначе экран входа сжимается по содержимому и под ним остаётся
+   пустая полоса. */
+.app > .panel {
+  height: 100%;
+}
+
+.panel--list,
+.panel--main {
+  grid-area: 1 / 1;
+}
+
+.panel--main {
+  flex-direction: row;
+}
+
+/* Телефон: виден только активный экран. */
+.shell[data-view='list'] .panel--main,
+.shell[data-view='main'] .panel--list {
+  display: none;
+}
+
+/* Планшет и компьютер: список и переписка рядом. */
+@media (min-width: 700px) {
+  .shell {
+    grid-template-columns: 340px minmax(0, 1fr);
+  }
+
+  .shell[data-view='list'] .panel--main,
+  .shell[data-view='main'] .panel--list {
+    display: flex;
+  }
+
+  .panel--list {
+    border-right: 1px solid var(--line);
+    grid-area: auto;
+  }
+
+  .panel--main {
+    grid-area: auto;
+  }
+}
+
+.panel-head {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex: none;
+  min-height: 58px;
+  padding: 8px 10px 8px 12px;
+  padding-top: calc(8px + var(--safe-top));
+  padding-left: calc(12px + var(--safe-left));
+}
+
+.panel-head--solid {
+  background: var(--surface);
+  border-bottom: 1px solid var(--line);
+}
+
+.panel-head__title {
+  flex: 1 1 auto;
+  min-width: 0;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 20px;
+  line-height: 1.2;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.panel-head__sub {
+  display: block;
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 400;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--muted);
+}
+
+.panel-scroll {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  padding-bottom: var(--safe-bottom);
+}
+
+.screen-enter {
+  animation: screen-in 0.22s ease;
+}
+
+@keyframes screen-in {
+  from {
+    opacity: 0;
+    transform: translateX(14px);
+  }
+}
+
+.wordmark {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 20px;
+  line-height: 1;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--text);
+}
+
+.wordmark em {
+  font-style: normal;
+  color: var(--primary-soft);
+}
+
+/* ---------- вход и регистрация ---------- */
+.auth {
+  height: 100%;
+  overflow-y: auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+}
+
+.auth__brand {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 18px;
+  padding: 40px 24px 30px;
+  padding-top: calc(40px + var(--safe-top));
+  min-height: 34vh;
+  background: var(--deep);
+  background-image: radial-gradient(120% 90% at 15% 0%, rgba(77, 139, 67, 0.42) 0%, rgba(36, 61, 39, 0) 62%), var(--concrete);
+}
+
+.auth__brand::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(17, 21, 16, 0) 55%, var(--bg) 100%);
+  pointer-events: none;
+}
+
+.auth__brand > * {
+  position: relative;
+  z-index: 1;
+}
+
+.auth__wordmark {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(44px, 8vw, 84px);
+  line-height: 0.98;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+.auth__wordmark em {
+  font-style: normal;
+  color: var(--primary-soft);
+}
+
+.auth__tagline {
+  max-width: 30ch;
+  font-size: 15px;
+  line-height: 1.5;
+  color: rgba(229, 229, 213, 0.82);
+}
+
+/* Форма и подпись версии идут в столбец: в ряду подпись вставала справа от
+   формы и на телефоне сжимала её почти на треть. */
+.auth__form {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  padding: 8px 20px 32px;
+}
+
+.auth__card {
+  width: min(430px, 100%);
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: 8px 0 24px;
+}
+
+.auth__title {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 28px;
+  line-height: 1.15;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+.auth__notice {
+  padding: 12px 14px;
+  border-radius: var(--radius);
+  background: var(--surface);
+  box-shadow: inset 0 0 0 1px var(--line);
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+.street-sign {
+  width: 196px;
+  max-width: 70%;
+  height: auto;
+  filter: drop-shadow(0 8px 12px rgba(0, 0, 0, 0.4));
+}
+
+@media (max-width: 899px) {
+  /* На телефоне бренд-блок компактный, чтобы форма входа помещалась на первом
+     экране без прокрутки. */
+  .auth__brand {
+    min-height: 0;
+    gap: 12px;
+    padding: 24px 20px 20px;
+    padding-top: calc(24px + var(--safe-top));
+  }
+
+  .street-sign {
+    width: 132px;
+  }
+
+  .auth__wordmark {
+    font-size: clamp(34px, 10.5vw, 50px);
+  }
+
+  .auth__form {
+    padding: 16px 20px 28px;
+  }
+}
+
+@media (min-width: 900px) {
+  .auth {
+    grid-template-columns: minmax(0, 1.08fr) minmax(420px, 0.92fr);
+    align-content: stretch;
+  }
+
+  .auth__brand {
+    min-height: 0;
+    justify-content: center;
+    padding: 56px;
+  }
+
+  .auth__form {
+    justify-content: center;
+    padding: 32px 48px;
+  }
+}
+
+/* ---------- список чатов ---------- */
+.search {
+  position: relative;
+  flex: none;
+  margin: 0 14px 10px;
+}
+
+.search__icon {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--muted);
+  pointer-events: none;
+}
+
+.search .input {
+  min-height: 42px;
+  padding: 9px 12px 9px 40px;
+  background: var(--surface);
+  border-color: transparent;
+  font-size: 14.5px;
+}
+
+.search .input:focus {
+  border-color: var(--primary);
+}
+
+.conv {
+  position: relative;
+  min-height: 68px;
+  padding: 10px 12px 10px 14px;
+}
+
+.conv--unread {
+  background: rgba(77, 139, 67, 0.07);
+}
+
+.conv__top,
+.conv__bottom {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.conv__name {
+  flex: 1 1 auto;
+  min-width: 0;
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 16.5px;
+  line-height: 1.25;
+  letter-spacing: 0.005em;
+}
+
+.conv__time {
+  flex: none;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.conv--unread .conv__time {
+  color: var(--primary-soft);
+}
+
+.conv__preview {
+  flex: 1 1 auto;
+  min-width: 0;
+  font-size: 13.5px;
+  line-height: 1.35;
+  color: var(--muted);
+}
+
+.conv--unread .conv__preview {
+  color: var(--text);
+}
+
+.conv__pin {
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: 3px;
+  height: 30px;
+  margin-top: -15px;
+  border-radius: 0 3px 3px 0;
+  background: var(--primary);
+}
+
+.list-hint {
+  margin: 6px 14px 14px;
+  padding: 12px 14px;
+  border-radius: var(--radius);
+  background: var(--surface);
+  box-shadow: inset 0 0 0 1px var(--line);
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+.list-hint .btn {
+  margin-top: 10px;
+}
+
+/* ---------- профиль ---------- */
+.profile-hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 20px 16px 6px;
+  text-align: center;
+}
+
+.profile-hero .avatar {
+  --size: 116px;
+  margin-bottom: 6px;
+}
+
+.profile-hero__name {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 28px;
+  line-height: 1.15;
+  overflow-wrap: anywhere;
+}
+
+.profile-hero__status {
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.profile-hero__status--online {
+  color: var(--primary-soft);
+}
+
+.profile-hero__about {
+  max-width: 46ch;
+  font-size: 15px;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  color: var(--text);
+  margin-top: 4px;
+}
+
+.card {
+  margin: 12px 14px;
+  padding: 16px;
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  background-image: var(--concrete);
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+
+.card > .mono-label {
+  display: block;
+  margin-bottom: 12px;
+}
+
+.card--flush {
+  padding: 6px 16px;
+}
+
+.setting-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 0;
+}
+
+.setting-row + .setting-row {
+  border-top: 1px solid var(--line);
+}
+
+.setting-row__body {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.setting-row__title {
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.setting-row__note {
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--muted);
+  margin-top: 2px;
+}
+
+.setting-row .icon-btn {
+  color: var(--muted);
+}
+
+.status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 10px;
+  border-radius: var(--radius-pill);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+  background: var(--surface-light);
+}
+
+.status-pill--online {
+  color: var(--primary-soft);
+  background: rgba(77, 139, 67, 0.18);
+}
+
+.status-pill::before {
+  content: '';
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+/* ---------- сведения о чате ---------- */
+.info {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  min-width: 0;
+  width: 100%;
+  background: var(--bg);
+}
+
+.info__head {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 16px 18px;
+  text-align: center;
+}
+
+.info__head .avatar {
+  --size: 104px;
+  margin-bottom: 8px;
+}
+
+.info__title {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 26px;
+  line-height: 1.15;
+  overflow-wrap: anywhere;
+}
+
+.member-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 56px;
+  padding: 6px 0;
+  text-align: left;
+  color: var(--text);
+}
+
+.member-row__body {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.member-row__name {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 16px;
+  line-height: 1.25;
+}
+
+.member-row__note {
+  font-size: 12.5px;
+  color: var(--muted);
+}
+
+/* ---------- пустое состояние переписки ---------- */
+.placeholder-chat {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  padding: 24px;
+  text-align: center;
+  color: var(--muted);
+}
+
+.placeholder-chat__title {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 26px;
+  color: var(--text);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.placeholder-chat p {
+  max-width: 300px;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.placeholder-chat__art {
+  width: 148px;
+  height: auto;
+  opacity: 0.92;
+}
+
+/* ---------- поиск пользователей и новый чат ---------- */
+.new-chat {
+  padding: 4px 0 16px;
+}
+
+.new-chat__icon {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--surface-light);
+  color: var(--primary-soft);
+  flex: none;
+}
+
+.new-chat__icon--group {
+  background: var(--deep);
+}
+
+.user-picker {
+  padding: 0 14px;
+}
+
+.user-picker .search {
+  margin: 0 0 6px;
+}
+
+.user-picker .search .input {
+  background: var(--bg);
+}
+
+.user-picker__list {
+  margin: 0 -14px;
+}
+
+.user-picker__hint {
+  padding: 18px 4px 12px;
+}
+
+/* ---------- экран загрузки и ошибка ---------- */
+.boot,
+.fatal {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  padding: 24px;
+  text-align: center;
+}
+
+.boot__art {
+  width: 132px;
+  height: auto;
+  animation: rise-in 0.4s ease;
+}
+
+.fatal {
+  gap: 12px;
+}
+
+.empty__art {
+  width: 120px;
+  height: auto;
+  opacity: 0.95;
+}
+
+/* ---------- небольшие элементы экранов ---------- */
+.prewrap {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.member-row__main {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 56px;
+  padding: 6px 0;
+  text-align: left;
+  color: var(--text);
+  border-radius: var(--radius-sm);
+}
+
+.member-row__main:hover .member-row__name {
+  color: var(--primary-soft);
+}
+
+.group-editor {
+  display: flex;
+  align-items: flex-end;
+  gap: 14px;
+}
+
+.settings__name {
+  font-size: 30px;
+}
+
+.row-hint {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.row-hint svg {
+  flex: none;
+  margin-top: 2px;
+  color: var(--primary-soft);
+}
+
+.textarea--mono {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  min-height: 70px;
+}
+
+.auth__version {
+  text-align: center;
+}
+
+@media (max-width: 420px) {
+  .quick-reactions {
+    gap: 4px;
+  }
+}
