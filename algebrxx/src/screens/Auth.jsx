@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import { app, signIn, signUp, navPush } from '../store/app';
 import { APP_VERSION, LIMITS } from '../lib/config';
+import { isEmbedded } from '../lib/settings';
 import StreetSign from '../components/StreetSign';
 
 export default function Auth() {
@@ -144,12 +145,18 @@ export default function Auth() {
 
             <p className="auth__notice">
               {supabase
-                ? 'Данные хранятся в вашем проекте Supabase. Адрес и ключ можно изменить в настройках.'
+                ? isEmbedded()
+                  ? 'Вход в аккаунт мессенджера. Данные хранятся на сервере.'
+                  : 'Данные хранятся в вашем проекте Supabase. Адрес и ключ можно изменить в настройках.'
                 : 'Локальный режим: аккаунты и сообщения хранятся только в этом браузере.'}
-              {' '}
-              <button type="button" className="btn btn--text btn--sm" onClick={() => navPush({ name: 'settings' })}>
-                Настройки подключения
-              </button>
+              {isEmbedded() ? null : (
+                <>
+                  {' '}
+                  <button type="button" className="btn btn--text btn--sm" onClick={() => navPush({ name: 'settings' })}>
+                    Настройки подключения
+                  </button>
+                </>
+              )}
             </p>
           </form>
         )}

@@ -1,9 +1,11 @@
 // Настройки подключения: локальный режим (данные в браузере) или проект
 // Supabase. В клиент попадает только анонимный ключ — секреты сюда вставлять нельзя.
+// Если подключение зашито в сборку (VITE_SUPABASE_URL / VITE_SUPABASE_ANON_KEY),
+// этот блок не показывается вовсе.
 import { useState } from 'react';
 import { ArrowLeft, ShieldCheck } from 'lucide-react';
 import { app, navBack, signOut, toast } from '../store/app';
-import { saveSettings } from '../lib/settings';
+import { saveSettings, isEmbedded } from '../lib/settings';
 import { probeSupabase } from '../backend';
 import { APP_NAME, APP_VERSION, TAGLINE } from '../lib/config';
 
@@ -64,48 +66,50 @@ export default function Settings() {
       </header>
 
       <div className="panel-scroll screen-enter">
-        <section className="card stack">
-          <span className="mono-label">Подключение</span>
-          <div className="segmented" role="tablist" aria-label="Режим хранения данных">
-            <button type="button" role="tab" className="segmented__item" aria-selected={mode === 'local'} aria-pressed={mode === 'local'} onClick={() => setMode('local')}>Локально</button>
-            <button type="button" role="tab" className="segmented__item" aria-selected={mode === 'supabase'} aria-pressed={mode === 'supabase'} onClick={() => setMode('supabase')}>Supabase</button>
-          </div>
+        {isEmbedded() ? null : (
+          <section className="card stack">
+            <span className="mono-label">Подключение</span>
+            <div className="segmented" role="tablist" aria-label="Режим хранения данных">
+              <button type="button" role="tab" className="segmented__item" aria-selected={mode === 'local'} aria-pressed={mode === 'local'} onClick={() => setMode('local')}>Локально</button>
+              <button type="button" role="tab" className="segmented__item" aria-selected={mode === 'supabase'} aria-pressed={mode === 'supabase'} onClick={() => setMode('supabase')}>Supabase</button>
+            </div>
 
-          {mode === 'local' ? (
-            <p className="hint">
-              Аккаунты, чаты и вложения хранятся в этом браузере (IndexedDB) и никуда не отправляются. Вкладки одного браузера синхронизируются между собой. Подходит для личного использования и проверки приложения.
-            </p>
-          ) : (
-            <>
+            {mode === 'local' ? (
               <p className="hint">
-                Общий сервер для всех пользователей: аккаунты, сообщения и файлы хранятся в вашем проекте Supabase, доступ разграничивают политики на уровне строк (supabase/schema.sql).
+                Аккаунты, чаты и вложения хранятся в этом браузере (IndexedDB) и никуда не отправляются. Вкладки одного браузера синхронизируются между собой. Подходит для личного использования и проверки приложения.
               </p>
-              <label className="field">
-                <span className="field__label">Адрес проекта</span>
-                <input className="input input--mono" value={url} placeholder="https://xxxx.supabase.co" autoCapitalize="none" spellCheck={false} onChange={(e) => setUrl(e.target.value)} />
-              </label>
-              <label className="field">
-                <span className="field__label">Анонимный ключ (anon / publishable key)</span>
-                <textarea className="textarea textarea--mono" value={key} rows={3} placeholder="eyJhbGciOi..." spellCheck={false} onChange={(e) => setKey(e.target.value)} />
-              </label>
-              <p className="hint row-hint">
-                <ShieldCheck size={16} />
-                <span>Анонимный ключ рассчитан на публикацию и безопасен в клиенте. Ключ service_role, пароли от базы и другие секреты в приложение вставлять нельзя.</span>
-              </p>
-              <div className="row">
-                <button type="button" className="btn btn--ghost" disabled={busy} onClick={runProbe}>Проверить подключение</button>
-                <button type="button" className="btn btn--primary" disabled={busy || !dirty} onClick={save}>
-                  {busy ? <span className="spinner" /> : null}
-                  Сохранить и перезапустить
-                </button>
-              </div>
-              {check ? <p className={check.ok ? 'hint accent' : 'error-text'}>{check.text}</p> : null}
-            </>
-          )}
-          {mode === 'local' && dirty ? (
-            <button type="button" className="btn btn--primary" onClick={save}>Сохранить и перезапустить</button>
-          ) : null}
-        </section>
+            ) : (
+              <>
+                <p className="hint">
+                  Общий сервер для всех пользователей: аккаунты, сообщения и файлы хранятся в вашем проекте Supabase, доступ разграничивают политики на уровне строк (supabase/schema.sql).
+                </p>
+                <label className="field">
+                  <span className="field__label">Адрес проекта</span>
+                  <input className="input input--mono" value={url} placeholder="https://xxxx.supabase.co" autoCapitalize="none" spellCheck={false} onChange={(e) => setUrl(e.target.value)} />
+                </label>
+                <label className="field">
+                  <span className="field__label">Анонимный ключ (anon / publishable key)</span>
+                  <textarea className="textarea textarea--mono" value={key} rows={3} placeholder="eyJhbGciOi..." spellCheck={false} onChange={(e) => setKey(e.target.value)} />
+                </label>
+                <p className="hint row-hint">
+                  <ShieldCheck size={16} />
+                  <span>Анонимный ключ рассчитан на публикацию и безопасен в клиенте. Ключ service_role, пароли от базы и другие секреты в приложение вставлять нельзя.</span>
+                </p>
+                <div className="row">
+                  <button type="button" className="btn btn--ghost" disabled={busy} onClick={runProbe}>Проверить подключение</button>
+                  <button type="button" className="btn btn--primary" disabled={busy || !dirty} onClick={save}>
+                    {busy ? <span className="spinner" /> : null}
+                    Сохранить и перезапустить
+                  </button>
+                </div>
+                {check ? <p className={check.ok ? 'hint accent' : 'error-text'}>{check.text}</p> : null}
+              </>
+            )}
+            {mode === 'local' && dirty ? (
+              <button type="button" className="btn btn--primary" onClick={save}>Сохранить и перезапустить</button>
+            ) : null}
+          </section>
+        )}
 
         <section className="card stack">
           <span className="mono-label">О приложении</span>

@@ -4,6 +4,7 @@ import { useState } from 'react';
 import { MessageSquare, Search, Settings, Users } from 'lucide-react';
 import { app, navOpenChat, navPush, openProfile } from '../store/app';
 import { fmtListTime, messagePreview, plural } from '../lib/util';
+import { isEmbedded } from '../lib/settings';
 import Avatar from '../components/Avatar';
 import NewGroup from '../components/NewGroup';
 import StreetSign from '../components/StreetSign';
@@ -70,9 +71,11 @@ export default function Chats() {
         <button type="button" className="icon-btn" aria-label="Новый чат" title="Новый чат" onClick={startChat}>
           <MessageSquare size={22} />
         </button>
-        <button type="button" className="icon-btn" aria-label="Настройки" title="Настройки" onClick={() => navPush({ name: 'settings' })}>
-          <Settings size={22} />
-        </button>
+        {isEmbedded() ? null : (
+          <button type="button" className="icon-btn" aria-label="Настройки" title="Настройки" onClick={() => navPush({ name: 'settings' })}>
+            <Settings size={22} />
+          </button>
+        )}
         <button type="button" className="icon-btn" aria-label="Мой профиль" title="Мой профиль" onClick={() => openProfile(selfId)}>
           <Avatar profile={self} size={32} />
         </button>
