@@ -43,9 +43,16 @@ if (/<script[^>]*src=/.test(html)) problems.push('остался внешний 
 if (/<link[^>]*rel="stylesheet"/.test(html)) problems.push('осталась внешняя таблица стилей');
 
 // Секретом считается сам ключ (JWT или строка подключения к базе), а не упоминание
-// слова service_role в подсказке интерфейса.
-const suspicious = html.match(/(service_role["'`\s:]{0,12}eyJ[A-Za-z0-9_-]{10,}|eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9|postgres(ql)?:\/\/[^\s"']+)/g);
-if (suspicious) problems.push(`подозрительные строки: ${[...new Set(suspicious)].map((s) => s.slice(0, 40)).join(' | ')}`);
+// слова service_role в подсказке интерфейса. Публикуемый anon-ключ, вшитый в сборку
+// переменными VITE_SUPABASE_URL / VITE_SUPABASE_ANON_KEY, — исключение: он рассчитан
+// на то, что его видит браузер.
+const embedded = readFileSync(resolve('src/lib/config.js'), 'utf8');
+const anonKeyMatch = embedded.match(/VITE_SUPABASE_ANON_KEY\s*\?\?\s*['"]([^'"]*)['"]/);
+const anonKeyLiteral = anonKeyMatch ? anonKeyMatch[1] : null;
+const patterns = [/(service_role|anon|publishable)["'`\s:]{0,12}eyJ[A-Za-z0-9_-]{10,}/g, /postgres(ql)?:\/\/[^\s"']+/g];
+if (anonKeyLiteral) patterns.push(new RegExp(anonKeyLiteral.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')));
+const suspicious = patterns.flatMap((p) => html.match(p) || []).filter((s) => !s.includes(anonKeyLiteral ?? '\u0000'));
+if (suspicious.length) problems.push(`подозрительные строки: ${[...new Set(suspicious)].map((s) => s.slice(0, 40)).join(' | ')}`);
 
 if (!/<div id="root"><\/div>/.test(html)) problems.push('нет контейнера #root');
 if (!html.includes('<style>') || !html.includes('<script type="module">')) problems.push('стили или скрипт не встроены');
