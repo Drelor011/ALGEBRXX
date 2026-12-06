@@ -2,6 +2,13 @@ export const APP_NAME = 'ALGEBRXX';
 export const APP_VERSION = '1.0.0';
 export const TAGLINE = 'Grove Street. Home.';
 
+// Адрес и анонимный ключ можно вшить в сборку переменными окружения
+// VITE_SUPABASE_URL / VITE_SUPABASE_ANON_KEY (например, на Vercel). Тогда
+// подключение настраивается заранее, а экран ввода адреса и ключа скрывается.
+const ENV_URL = String(import.meta.env.VITE_SUPABASE_URL ?? '').trim().replace(/\/+$/, '');
+const ENV_KEY = String(import.meta.env.VITE_SUPABASE_ANON_KEY ?? '').trim();
+export const EMBEDDED_SUPABASE = ENV_URL && ENV_KEY ? { url: ENV_URL, key: ENV_KEY } : null;
+
 export const LIMITS = {
   messageLength: 4000,
   usernameMin: 3,
