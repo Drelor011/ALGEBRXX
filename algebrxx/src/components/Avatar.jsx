@@ -1,11 +1,13 @@
-// Аватар: изображение профиля или инициалы на цветном фоне из палитры.
+// Аватар: изображение профиля или инициалы на личном цвете пользователя
+// (если не задан — на цвете из палитры по идентификатору).
 import { initials, colorFor } from '../lib/util';
 import { AVATAR_COLORS } from '../lib/config';
 
 export default function Avatar({ profile, size, square = false, online = false, onBg = false }) {
   const name = profile?.displayName || profile?.username || '?';
   const style = { '--size': size ? `${size}px` : undefined };
-  if (!profile?.avatarUrl) style.background = colorFor(profile?.id ?? name, AVATAR_COLORS);
+  const accent = profile?.accentColor;
+  if (!profile?.avatarUrl) style.background = accent || colorFor(profile?.id ?? name, AVATAR_COLORS);
   const classes = ['avatar'];
   if (square) classes.push('avatar--square');
   if (onBg) classes.push('avatar--on-bg');

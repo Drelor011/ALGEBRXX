@@ -128,7 +128,7 @@ function MessageImpl({ msg, conv, prev, next, selfId, maxImageWidth, senderProfi
   const metaMode = msg.deleted || msg.type === 'text' || (msg.type === 'image' && msg.body) ? 'float' : msg.type === 'voice' ? 'inline' : 'below';
 
   return (
-    <div className={classes.join(' ')} style={group && !own ? { '--name-color': colorFor(msg.senderId, NAME_COLORS) } : undefined}>
+    <div className={classes.join(' ')} style={group && !own ? { '--name-color': senderProfile?.accentColor || colorFor(msg.senderId, NAME_COLORS) } : undefined}>
       {group && !own && head && !msg.deleted ? (
         <span className="msg__sender">{senderProfile?.displayName || '…'}</span>
       ) : null}
