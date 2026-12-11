@@ -27,7 +27,7 @@ export async function prepareImage(file, maxSide = LIMITS.imageMaxSide, quality 
   canvas.height = height;
   const ctx = canvas.getContext('2d');
   // Прозрачные PNG заливаем цветом поверхности: JPEG не хранит альфа-канал.
-  ctx.fillStyle = '#1B211B';
+  ctx.fillStyle = '#0a0f0c';
   ctx.fillRect(0, 0, width, height);
   ctx.drawImage(img, 0, 0, width, height);
   const blob = await new Promise((resolve) => canvas.toBlob(resolve, 'image/jpeg', quality));
