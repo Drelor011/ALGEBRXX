@@ -20,7 +20,7 @@
 }
 
 .btn:hover {
-  background: #33402F;
+  background: #16241b;
 }
 
 .btn:active {
@@ -44,7 +44,7 @@
 .btn--deep {
   background: var(--deep);
   color: var(--text);
-  box-shadow: inset 0 0 0 1px rgba(134, 193, 118, 0.22);
+  box-shadow: inset 0 0 0 1px rgba(0, 168, 92, 0.22);
 }
 
 .btn--deep:hover {
@@ -58,7 +58,7 @@
 }
 
 .btn--ghost:hover {
-  background: rgba(229, 229, 213, 0.06);
+  background: rgba(231, 244, 234, 0.06);
 }
 
 .btn--danger {
@@ -88,7 +88,7 @@
 }
 
 .btn--text:hover {
-  background: rgba(77, 139, 67, 0.14);
+  background: rgba(0, 94, 46, 0.14);
 }
 
 /* Круглая кнопка-иконка. */
@@ -105,11 +105,11 @@
 }
 
 .icon-btn:hover {
-  background: rgba(229, 229, 213, 0.08);
+  background: rgba(231, 244, 234, 0.08);
 }
 
 .icon-btn:active {
-  background: rgba(229, 229, 213, 0.14);
+  background: rgba(231, 244, 234, 0.14);
 }
 
 .icon-btn:disabled {
@@ -259,7 +259,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  box-shadow: inset 0 0 0 1px rgba(229, 229, 213, 0.1);
+  box-shadow: inset 0 0 0 1px rgba(231, 244, 234, 0.1);
 }
 
 .avatar img {
@@ -309,15 +309,15 @@
 }
 
 .list-row:hover {
-  background: rgba(229, 229, 213, 0.045);
+  background: rgba(231, 244, 234, 0.045);
 }
 
 .list-row:active {
-  background: rgba(229, 229, 213, 0.08);
+  background: rgba(231, 244, 234, 0.08);
 }
 
 .list-row[aria-current='true'] {
-  background: rgba(77, 139, 67, 0.16);
+  background: rgba(0, 94, 46, 0.16);
 }
 
 .list-row__body {
@@ -493,7 +493,7 @@
 }
 
 .toast--error {
-  background: #3A2521;
+  background: #2a1512;
   box-shadow: var(--shadow-soft), inset 0 0 0 1px rgba(212, 122, 101, 0.45);
 }
 
@@ -502,7 +502,7 @@
   width: 22px;
   height: 22px;
   border-radius: 50%;
-  border: 2.5px solid rgba(229, 229, 213, 0.18);
+  border: 2.5px solid rgba(231, 244, 234, 0.18);
   border-top-color: var(--primary-soft);
   animation: spin 0.8s linear infinite;
 }

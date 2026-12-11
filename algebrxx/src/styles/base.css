@@ -1,19 +1,19 @@
-/* Токены дизайна: палитра Grove Street, типографика, отступы. */
+/* Токены дизайна: чёрный бант с изумрудным акцентом, типографика, отступы. */
 :root {
-  --primary: #4D8B43;
-  --primary-press: #3E7436;
-  --primary-soft: #86C176;
-  --deep: #243D27;
-  --deep-raise: #2C4A2F;
-  --bg: #111510;
-  --surface: #1B211B;
-  --surface-light: #293129;
-  --olive: #777D43;
-  --text: #E5E5D5;
-  --muted: #929B8D;
+  --primary: #005e2e;
+  --primary-press: #004b25;
+  --primary-soft: #00a85c;
+  --deep: #00140b;
+  --deep-raise: #00210f;
+  --bg: #000000;
+  --surface: #0a0f0c;
+  --surface-light: #111814;
+  --olive: #33691e;
+  --text: #E7F4EA;
+  --muted: #7d9187;
 
-  --line: rgba(229, 229, 213, 0.08);
-  --line-strong: rgba(229, 229, 213, 0.16);
+  --line: rgba(231, 244, 234, 0.08);
+  --line-strong: rgba(231, 244, 234, 0.16);
   --danger: #D47A65;
   --danger-bg: rgba(212, 122, 101, 0.14);
   --on-primary: #FFFFFF;
@@ -22,8 +22,8 @@
   --radius: 12px;
   --radius-lg: 18px;
   --radius-pill: 999px;
-  --shadow: 0 14px 40px rgba(0, 0, 0, 0.5);
-  --shadow-soft: 0 6px 18px rgba(0, 0, 0, 0.32);
+  --shadow: 0 14px 40px rgba(0, 0, 0, 0.6);
+  --shadow-soft: 0 6px 18px rgba(0, 0, 0, 0.4);
 
   --font-display: 'Oswald', 'Arial Narrow', 'Roboto Condensed', sans-serif;
   --font-body: 'IBM Plex Sans', 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
@@ -126,7 +126,7 @@ ol {
 }
 
 ::selection {
-  background: rgba(77, 139, 67, 0.45);
+  background: rgba(0, 94, 46, 0.45);
 }
 
 :focus-visible {
@@ -140,7 +140,7 @@ ol {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(229, 229, 213, 0.16);
+  background: rgba(231, 244, 234, 0.16);
   border-radius: var(--radius-pill);
 }
 

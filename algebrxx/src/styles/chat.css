@@ -23,7 +23,7 @@
 }
 
 .chat__user:hover {
-  background: rgba(229, 229, 213, 0.06);
+  background: rgba(231, 244, 234, 0.06);
 }
 
 .chat__body {
@@ -137,11 +137,27 @@
   align-items: flex-start;
   max-width: min(80%, 580px);
   margin-top: 8px;
+  animation: msg-in 0.26s cubic-bezier(0.2, 0.7, 0.3, 1);
+}
+
+@keyframes msg-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.97);
+  }
 }
 
 .msg-row--own {
   align-self: flex-end;
   align-items: flex-end;
+  animation-name: msg-in-own;
+}
+
+@keyframes msg-in-own {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.97) translateX(12px);
+  }
 }
 
 .msg-row--compact {
@@ -170,7 +186,7 @@
 
 .msg-row--own .bubble {
   background: var(--deep);
-  box-shadow: inset 0 0 0 1px rgba(134, 193, 118, 0.14);
+  box-shadow: inset 0 0 0 1px rgba(0, 168, 92, 0.14);
 }
 
 .bubble--first {
@@ -209,7 +225,7 @@
   font-family: var(--font-mono);
   font-size: 10.5px;
   line-height: 1;
-  color: rgba(229, 229, 213, 0.52);
+  color: rgba(231, 244, 234, 0.52);
   user-select: none;
   white-space: nowrap;
 }
@@ -278,7 +294,7 @@
   display: block;
   border-radius: 13px;
   cursor: zoom-in;
-  background: rgba(229, 229, 213, 0.06);
+  background: rgba(231, 244, 234, 0.06);
 }
 
 .bubble--image .bubble__text {
@@ -353,7 +369,7 @@
   max-width: 4px;
   min-width: 2px;
   border-radius: 2px;
-  background: rgba(229, 229, 213, 0.38);
+  background: rgba(231, 244, 234, 0.38);
 }
 
 .voice__bar--played {
@@ -395,7 +411,7 @@
 }
 
 .reaction--mine {
-  background: rgba(77, 139, 67, 0.22);
+  background: rgba(0, 94, 46, 0.22);
   box-shadow: inset 0 0 0 1.5px var(--primary);
 }
 

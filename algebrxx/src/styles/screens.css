@@ -119,7 +119,7 @@
 }
 
 .screen-enter {
-  animation: screen-in 0.22s ease;
+  animation: screen-in 0.26s cubic-bezier(0.2, 0.7, 0.3, 1);
 }
 
 @keyframes screen-in {
@@ -164,7 +164,7 @@
   padding-top: calc(40px + var(--safe-top));
   min-height: 34vh;
   background: var(--deep);
-  background-image: radial-gradient(120% 90% at 15% 0%, rgba(77, 139, 67, 0.42) 0%, rgba(36, 61, 39, 0) 62%), var(--concrete);
+  background-image: radial-gradient(120% 90% at 15% 0%, rgba(0, 94, 46, 0.42) 0%, rgba(0, 20, 11, 0) 62%), var(--concrete);
 }
 
 .auth__brand::after {
@@ -198,7 +198,7 @@
   max-width: 30ch;
   font-size: 15px;
   line-height: 1.5;
-  color: rgba(229, 229, 213, 0.82);
+  color: rgba(231, 244, 234, 0.82);
 }
 
 /* Форма и подпись версии идут в столбец: в ряду подпись вставала справа от
@@ -318,10 +318,15 @@
   position: relative;
   min-height: 68px;
   padding: 10px 12px 10px 14px;
+  animation: rise-in 0.24s cubic-bezier(0.2, 0.7, 0.3, 1) backwards;
+}
+
+.conv:hover {
+  background: rgba(231, 244, 234, 0.03);
 }
 
 .conv--unread {
-  background: rgba(77, 139, 67, 0.07);
+  background: rgba(0, 94, 46, 0.07);
 }
 
 .conv__top,
@@ -401,6 +406,11 @@
   text-align: center;
 }
 
+/* Личный цвет пользователя красит подложку шапки профиля. */
+.profile-hero {
+  background: radial-gradient(120% 100% at 50% -10%, color-mix(in srgb, var(--accent, var(--primary)) 30%, transparent) 0%, transparent 70%);
+}
+
 .profile-hero .avatar {
   --size: 116px;
   margin-bottom: 6px;
@@ -412,6 +422,7 @@
   font-size: 28px;
   line-height: 1.15;
   overflow-wrap: anywhere;
+  color: var(--accent, var(--text));
 }
 
 .profile-hero__status {
@@ -431,6 +442,32 @@
   overflow-wrap: anywhere;
   color: var(--text);
   margin-top: 4px;
+}
+
+/* Палитра личного цвета: круглые свотчи с подсветкой выбранного. */
+.accent-picker {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 6px;
+}
+
+.accent-picker__swatch {
+  width: 34px;
+  height: 34px;
+  border-radius: var(--radius-pill);
+  background: var(--swatch, var(--primary));
+  box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.22);
+  transition: transform 0.16s ease, box-shadow 0.16s ease;
+}
+
+.accent-picker__swatch:hover {
+  transform: scale(1.12);
+}
+
+.accent-picker__swatch--active {
+  box-shadow: inset 0 0 0 2px var(--text), 0 0 0 3px color-mix(in srgb, var(--swatch) 55%, transparent);
+  transform: scale(1.16);
 }
 
 .card {
@@ -499,7 +536,7 @@
 
 .status-pill--online {
   color: var(--primary-soft);
-  background: rgba(77, 139, 67, 0.18);
+  background: rgba(0, 94, 46, 0.18);
 }
 
 .status-pill::before {
@@ -662,7 +699,17 @@
 .boot__art {
   width: 132px;
   height: auto;
-  animation: rise-in 0.4s ease;
+  animation: boot-swing 1.1s cubic-bezier(0.3, 0.8, 0.3, 1) infinite alternate, rise-in 0.4s ease;
+}
+
+@keyframes boot-swing {
+  from {
+    transform: rotate(-3deg);
+  }
+
+  to {
+    transform: rotate(3deg);
+  }
 }
 
 .fatal {
