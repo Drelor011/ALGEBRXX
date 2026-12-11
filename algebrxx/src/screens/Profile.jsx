@@ -1,22 +1,30 @@
-// Профиль: свой — редактирование имени, @username, «о себе» и фотографии;
-// чужой — просмотр и начало личного диалога.
+// Профиль: свой — редактирование имени, @username, «о себе», фотографии и личного
+// цвета; чужой — просмотр и начало личного диалога.
 import { useRef, useState } from 'react';
-import { ArrowLeft, Camera, LogOut, MessageSquare, Trash2 } from 'lucide-react';
+import { ArrowLeft, Camera, LogOut, MessageSquare, Palette, Trash2 } from 'lucide-react';
 import {
   app, navBack, navOpenChat, signOut, startDirect, toast, updateProfile, useSeen,
 } from '../store/app';
 import { fmtSeen, isImageFile } from '../lib/util';
-import { LIMITS } from '../lib/config';
+import { LIMITS, ACCENT_COLORS } from '../lib/config';
 import { prepareAvatar } from '../lib/image';
 import Avatar from '../components/Avatar';
 
 function OwnProfile() {
   const self = app.useStore((s) => s.self);
-  const [form, setForm] = useState(() => ({ displayName: self.displayName, username: self.username, about: self.about || '' }));
+  const [form, setForm] = useState(() => ({
+    displayName: self.displayName,
+    username: self.username,
+    about: self.about || '',
+    accentColor: self.accentColor || '',
+  }));
   const [busy, setBusy] = useState(false);
   const fileRef = useRef(null);
   const set = (key) => (e) => setForm((current) => ({ ...current, [key]: e.target.value }));
-  const dirty = form.displayName !== self.displayName || form.username !== self.username || form.about !== (self.about || '');
+  const dirty = form.displayName !== self.displayName
+    || form.username !== self.username
+    || form.about !== (self.about || '')
+    || form.accentColor !== (self.accentColor || '');
 
   const save = async (e) => {
     e.preventDefault();
@@ -47,9 +55,9 @@ function OwnProfile() {
 
   return (
     <>
-      <div className="profile-hero">
+      <div className="profile-hero" style={{ '--accent': form.accentColor || undefined }}>
         <button type="button" className="avatar-button" aria-label="Изменить фотографию" onClick={() => fileRef.current?.click()}>
-          <Avatar profile={self} />
+          <Avatar profile={{ ...self, accentColor: form.accentColor || null }} />
           <span className="avatar-button__hint"><Camera size={16} /> Фото</span>
         </button>
         <h2 className="profile-hero__name">{self.displayName}</h2>
@@ -73,6 +81,25 @@ function OwnProfile() {
           <span className="field__label">О себе · {form.about.length}/{LIMITS.aboutMax}</span>
           <textarea className="textarea" value={form.about} maxLength={LIMITS.aboutMax} rows={3} placeholder="Откуда вы, чем занимаетесь" onChange={set('about')} />
         </label>
+        <div className="field">
+          <span className="field__label"><Palette size={14} /> Личный цвет</span>
+          <div className="accent-picker" role="radiogroup" aria-label="Личный цвет профиля">
+            {ACCENT_COLORS.map(({ value, label }) => (
+              <button
+                key={value}
+                type="button"
+                role="radio"
+                aria-checked={form.accentColor === value}
+                title={label}
+                aria-label={label}
+                className={`accent-picker__swatch${form.accentColor === value ? ' accent-picker__swatch--active' : ''}`}
+                style={{ '--swatch': value }}
+                onClick={() => setForm((current) => ({ ...current, accentColor: value }))}
+              />
+            ))}
+          </div>
+          <span className="hint">Красит ваш аватар, имя в группах и рамку профиля. Видно всем пользователям.</span>
+        </div>
         <button type="submit" className="btn btn--primary" disabled={!dirty || busy}>
           {busy ? <span className="spinner" /> : null}
           Сохранить
@@ -122,7 +149,7 @@ function UserProfile({ profile }) {
 
   return (
     <>
-      <div className="profile-hero">
+      <div className="profile-hero" style={{ '--accent': profile.accentColor || undefined }}>
         <Avatar profile={profile} onBg online={online} />
         <h2 className="profile-hero__name">{profile.displayName}</h2>
         <span className={`profile-hero__status${online ? ' profile-hero__status--online' : ''}`}>{fmtSeen(seenAt, online)}</span>
