@@ -9,6 +9,7 @@
  * @property {string} displayName
  * @property {string|null} avatarUrl
  * @property {string} about
+ * @property {string|null} accentColor  личный цвет профиля из палитры ACCENT_COLORS
  * @property {string|null} lastSeenAt
  * @property {string|null} email       только в режиме Supabase
  *
@@ -53,7 +54,7 @@
  * @property {(id: string) => Promise<Profile|null>} getProfile
  * @property {(ids: string[]) => Promise<Profile[]>} getProfiles
  * @property {(query: string) => Promise<Profile[]>} searchUsers
- * @property {(patch: { displayName?: string, username?: string, about?: string, avatarBlob?: Blob|null }) => Promise<Profile>} updateProfile
+ * @property {(patch: { displayName?: string, username?: string, about?: string, accentColor?: string, avatarBlob?: Blob|null }) => Promise<Profile>} updateProfile
  * @property {() => Promise<Conversation[]>} listConversations
  * @property {(ids: string[]) => Promise<Object<string, { lastMessage: Message|null, unread: number }>>} summarize
  * @property {(userId: string) => Promise<Conversation>} startDirect

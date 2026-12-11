@@ -6,7 +6,7 @@ import { createClient } from '@supabase/supabase-js';
 import { LIMITS } from '../lib/config';
 import { uid } from '../lib/util';
 import {
-  validateUsername, validateDisplayName, validatePassword, validateEmail, validateAbout, validateGroupTitle,
+  validateUsername, validateDisplayName, validatePassword, validateEmail, validateAbout, validateAccentColor, validateGroupTitle,
   validateMessagePayload, validateReaction,
 } from './validate';
 
@@ -71,6 +71,7 @@ export function createSupabaseBackend(rawSettings) {
     displayName: row.display_name || row.username,
     avatarUrl: row.avatar_url || null,
     about: row.about || '',
+    accentColor: row.accent_color || null,
     lastSeenAt: row.last_seen_at ?? null,
     email: null,
   });
@@ -311,11 +312,12 @@ export function createSupabaseBackend(rawSettings) {
       return data.map(mapProfile);
     },
 
-    async updateProfile({ displayName, username, about, avatarBlob } = {}) {
+    async updateProfile({ displayName, username, about, accentColor, avatarBlob } = {}) {
       const row = {};
       if (displayName !== undefined) row.display_name = validateDisplayName(displayName);
       if (username !== undefined) row.username = validateUsername(username);
       if (about !== undefined) row.about = validateAbout(about);
+      if (accentColor !== undefined) row.accent_color = validateAccentColor(accentColor);
       if (avatarBlob === undefined) {
         // аватар не меняется
       } else if (avatarBlob) {

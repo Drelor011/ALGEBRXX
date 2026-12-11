@@ -1,6 +1,6 @@
 // Общие правила проверки ввода. Действуют в обоих бэкендах, чтобы экраны
 // получали одинаковые понятные ошибки до обращения к данным.
-import { LIMITS, USERNAME_RE, EMAIL_RE } from '../lib/config';
+import { LIMITS, USERNAME_RE, EMAIL_RE, ACCENT_COLORS } from '../lib/config';
 import { MESSAGE_TYPES } from './types';
 
 export function validateUsername(username) {
@@ -32,6 +32,13 @@ export function validateEmail(email) {
 export function validateAbout(about) {
   const value = String(about ?? '').replace(/\s+/g, ' ').trim();
   if (value.length > LIMITS.aboutMax) throw new Error(`О себе: не больше ${LIMITS.aboutMax} символов`);
+  return value;
+}
+
+/** Личный цвет профиля: только hex-значение из разрешённой палитры. */
+export function validateAccentColor(color) {
+  const value = String(color ?? '').trim().toLowerCase();
+  if (!ACCENT_COLORS.some((c) => c.value === value)) throw new Error('Недопустимый цвет профиля');
   return value;
 }
 

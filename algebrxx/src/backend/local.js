@@ -6,7 +6,7 @@ import { makePasswordRecord, verifyPassword } from '../lib/crypto';
 import { uid, nextTime } from '../lib/util';
 import { LIMITS, PRESENCE_INTERVAL_MS, POLL_INTERVAL_MS } from '../lib/config';
 import {
-  validateUsername, validateDisplayName, validatePassword, validateAbout, validateGroupTitle,
+  validateUsername, validateDisplayName, validatePassword, validateAbout, validateAccentColor, validateGroupTitle,
   validateMessagePayload, validateReaction,
 } from './validate';
 
@@ -76,6 +76,7 @@ export function createLocalBackend() {
       displayName: account.displayName,
       avatarUrl: mediaUrl('avatar', account.id, account.avatar, account.avatarStamp),
       about: account.about || '',
+      accentColor: account.accentColor || null,
       lastSeenAt: readSeen()[account.id] ?? null,
       email: null,
     };
@@ -292,7 +293,7 @@ export function createLocalBackend() {
         .map(toProfile);
     },
 
-    async updateProfile({ displayName, username, about, avatarBlob } = {}) {
+    async updateProfile({ displayName, username, about, accentColor, avatarBlob } = {}) {
       const account = await getAccount(me.id);
       if (!account) throw new Error('Аккаунт не найден');
       if (username !== undefined) {
@@ -305,6 +306,7 @@ export function createLocalBackend() {
       }
       if (displayName !== undefined) account.displayName = validateDisplayName(displayName);
       if (about !== undefined) account.about = validateAbout(about);
+      if (accentColor !== undefined) account.accentColor = validateAccentColor(accentColor);
       if (avatarBlob !== undefined) {
         account.avatar = avatarBlob || null;
         account.avatarStamp = nextTime().toISOString();
