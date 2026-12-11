@@ -30,11 +30,27 @@ export const LIMITS = {
 export const USERNAME_RE = /^[a-zA-Z0-9_]{3,24}$/;
 export const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
-/** Фоны аватаров без картинки — только оттенки палитры Grove Street. */
-export const AVATAR_COLORS = ['#4D8B43', '#243D27', '#777D43', '#3E5F4A', '#5C6B35', '#35502F'];
+/** Палитра личного цвета профиля: чёрная гамма с изумрудными и дикими вставками. */
+export const ACCENT_COLORS = [
+  { value: '#005e2e', label: 'Изумруд' },
+  { value: '#000000', label: 'Чёрный' },
+  { value: '#00a85c', label: 'Мята' },
+  { value: '#0b3d24', label: 'Хвойный' },
+  { value: '#7fd44f', label: 'Лайм' },
+  { value: '#33691e', label: 'Оливково-зелёный' },
+  { value: '#00bcd4', label: 'Циан' },
+  { value: '#5c6bc0', label: 'Индиго' },
+  { value: '#c2185b', label: 'Малина' },
+  { value: '#e65100', label: 'Мандарин' },
+  { value: '#f9a825', label: 'Янтарь' },
+  { value: '#7d9187', label: 'Графит' },
+];
 
-/** Цвета имён отправителей в групповых чатах. */
-export const NAME_COLORS = ['#9CCF8F', '#D6D98A', '#A9C9B4', '#E2C98F', '#BFD39A', '#C9CF7A'];
+/** Фоны аватаров без картинки — чёрная гамма с изумрудным отливом. */
+export const AVATAR_COLORS = ACCENT_COLORS.map((c) => c.value);
+
+/** Цвета имён отправителей в групповых чатах (без чёрного). */
+export const NAME_COLORS = ['#00a85c', '#7fd44f', '#4fc38f', '#e2c98f', '#8fd98f', '#5ee0a0'];
 
 export const ONLINE_WINDOW_MS = 15_000;
 export const PRESENCE_INTERVAL_MS = 5_000;
