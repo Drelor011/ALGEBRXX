@@ -2,12 +2,12 @@
 // Каждый стикер — SVG 120×120, поэтому одинаково чётко выглядит и в списке, и в сообщении.
 import StreetSign from './StreetSign';
 
-const INK = '#111510';
+const INK = '#000000';
 const CREAM = '#E5E5D5';
-const GREEN = '#4D8B43';
-const DEEP = '#243D27';
-const SOFT = '#86C176';
-const OLIVE = '#777D43';
+const GREEN = '#005e2e';
+const DEEP = '#00140b';
+const SOFT = '#00a85c';
+const OLIVE = '#33691e';
 const SKIN = '#D9A983';
 const SKIN_LIGHT = '#E6B896';
 const DISPLAY = 'var(--font-display)';
@@ -36,7 +36,7 @@ export const STICKERS = [
   )),
   define('spray', 'Баллончик с краской', () => (
     <>
-      <rect x="42" y="44" width="36" height="66" rx="7" fill="#293129" {...OUTLINE} />
+      <rect x="42" y="44" width="36" height="66" rx="7" fill="#111814" {...OUTLINE} />
       <rect x="45" y="64" width="30" height="28" fill={GREEN} />
       <text x="60" y="81" textAnchor="middle" fontFamily={DISPLAY} fontWeight="600" fontSize="9" fill={CREAM} letterSpacing="1">GROVE</text>
       <rect x="52" y="33" width="16" height="11" rx="2" fill={CREAM} {...OUTLINE} />
@@ -61,7 +61,7 @@ export const STICKERS = [
       <path d="M86 66 V84 M76 75 H96" stroke={CREAM} strokeWidth="1.5" />
       <rect x="50" y="72" width="20" height="32" fill={GREEN} {...OUTLINE} />
       <circle cx="65" cy="90" r="2" fill={CREAM} />
-      <rect x="10" y="104" width="100" height="7" rx="2" fill="#8E948A" />
+      <rect x="10" y="104" width="100" height="7" rx="2" fill="#7d9187" />
     </>
   )),
   define('crown', 'Корона', () => (
@@ -102,11 +102,11 @@ export const STICKERS = [
   )),
   define('boombox', 'Бумбокс', () => (
     <>
-      <path d="M38 40 L38 34 Q38 22 50 22 L70 22 Q82 22 82 34 L82 40" fill="none" stroke="#929B8D" strokeWidth="5" strokeLinecap="round" />
-      <rect x="8" y="40" width="104" height="58" rx="8" fill="#293129" {...OUTLINE} />
-      <circle cx="34" cy="70" r="17" fill={INK} stroke="#929B8D" strokeWidth="3" />
+      <path d="M38 40 L38 34 Q38 22 50 22 L70 22 Q82 22 82 34 L82 40" fill="none" stroke="#7d9187" strokeWidth="5" strokeLinecap="round" />
+      <rect x="8" y="40" width="104" height="58" rx="8" fill="#111814" {...OUTLINE} />
+      <circle cx="34" cy="70" r="17" fill={INK} stroke="#7d9187" strokeWidth="3" />
       <circle cx="34" cy="70" r="6" fill={GREEN} />
-      <circle cx="86" cy="70" r="17" fill={INK} stroke="#929B8D" strokeWidth="3" />
+      <circle cx="86" cy="70" r="17" fill={INK} stroke="#7d9187" strokeWidth="3" />
       <circle cx="86" cy="70" r="6" fill={GREEN} />
       <rect x="52" y="50" width="16" height="12" rx="2" fill={GREEN} stroke={INK} strokeWidth="2" />
       <rect x="54" y="70" width="12" height="5" rx="2.5" fill={CREAM} />
